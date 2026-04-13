@@ -1,0 +1,877 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg-app: #fafafa;
+  --bg-sidebar: #fafafa;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #ffffff;
+  --bg-tag: #f5f5f5;
+  --bg-hover: #f5f5f5;
+  --bg-input: #ffffff;
+  --border-card: #e5e5e5;
+  --border-divider: #eeeeee;
+  --text-primary: #0a0a0a;
+  --text-body: #404040;
+  --text-secondary: #737373;
+  --text-muted: #a3a3a3;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.07);
+  --nav-active-bg: #ffffff;
+  --nav-active-border: #e5e5e5;
+  --nav-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --nav-active-inset: none;
+  --radius-card: 10px;
+  --radius-chip: 9999px;
+  --sidebar-width: 260px;
+  --progress-track: #f0f0f0;
+  --tag-text: var(--text-secondary);
+  --tag-border: var(--border-divider);
+  --img-overlay: rgba(0, 0, 0, 0);
+  /* Stat icon bg colors */
+  --stat-bg-blue: #eff6ff;
+  --stat-bg-purple: #f5f3ff;
+  --stat-bg-cyan: #ecfeff;
+  --stat-bg-green: #f0fdf4;
+  /* Skill group bg colors */
+  --skill-bg-blue: #eff6ff;
+  --skill-bg-purple: #f5f3ff;
+  --skill-bg-cyan: #ecfeff;
+  /* Primary button */
+  --btn-primary-bg: #0a0a0a;
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: #0a0a0a;
+  /* Secondary/outline button */
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #404040;
+  --btn-secondary-border: #e5e5e5;
+  /* Modal */
+  --modal-backdrop: rgba(0, 0, 0, 0.4);
+  --modal-card-bg: #ffffff;
+  --modal-card-border: #e5e5e5;
+}
+
+[data-theme="dark"] {
+  --bg-app: #0a0a0a;
+  --bg-sidebar: #0a0a0a;
+  --bg-card: #141414;
+  --bg-card-elevated: #1a1a1a;
+  --bg-tag: #1f1f1f;
+  --bg-hover: #141414;
+  --bg-input: #1f1f1f;
+  --border-card: #262626;
+  --border-divider: #1f1f1f;
+  --text-primary: #fafafa;
+  --text-body: #d4d4d4;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --shadow-card: none;
+  --shadow-hover: none;
+  --nav-active-bg: #1a1a1a;
+  --nav-active-border: #2a2a2a;
+  --nav-active-shadow: none;
+  --nav-active-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --progress-track: #1f1f1f;
+  --tag-text: #d4d4d4;
+  --tag-border: #262626;
+  --img-overlay: rgba(0, 0, 0, 0.05);
+  /* Stat icon bg colors — dark counterparts */
+  --stat-bg-blue: #0c1a2e;
+  --stat-bg-purple: #130d24;
+  --stat-bg-cyan: #071a1e;
+  --stat-bg-green: #071a0e;
+  /* Skill group bg colors — dark */
+  --skill-bg-blue: #0c1a2e;
+  --skill-bg-purple: #130d24;
+  --skill-bg-cyan: #071a1e;
+  /* Primary button — inverted in dark mode: white bg, dark text */
+  --btn-primary-bg: #fafafa;
+  --btn-primary-text: #0a0a0a;
+  --btn-primary-border: #fafafa;
+  /* Secondary/outline button dark */
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #d4d4d4;
+  --btn-secondary-border: #262626;
+  /* Modal */
+  --modal-backdrop: rgba(0, 0, 0, 0.7);
+  --modal-card-bg: #141414;
+  --modal-card-border: #262626;
+}
+
+html {
+  background-color: var(--bg-app);
+  transition: background-color 0.25s ease;
+}
+
+html,
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Global theme transition for all elements */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+
+/* Exclude transitions that would interfere with animations */
+.fade-in-up,
+.fade-in-up-1,
+.fade-in-up-2,
+.fade-in-up-3,
+.fade-in-up-4,
+.fade-in-up-5,
+.fade-in-up-6 {
+  transition-property:
+    background-color, border-color, color, box-shadow, opacity, transform;
+}
+
+.font-mono-custom {
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+}
+
+/* Nav item styles */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-body);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  user-select: none;
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+  border-color: transparent;
+}
+
+.nav-item.active {
+  background: var(--nav-active-bg);
+  border-color: var(--nav-active-border);
+  box-shadow: var(--nav-active-shadow), var(--nav-active-inset);
+  color: var(--text-primary);
+}
+
+.nav-item.active svg {
+  color: var(--text-primary);
+}
+
+.nav-item svg {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.nav-item:hover svg {
+  color: var(--text-body);
+}
+
+/* Nav group label */
+.nav-group-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 10px;
+  margin-bottom: 12px;
+}
+
+/* Filter chip */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-card);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-body);
+  background: var(--bg-card);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-chip:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-card);
+}
+
+/* Active filter chip: inverted — primary text bg, app bg text */
+.filter-chip.active {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-app);
+}
+
+/* Project card */
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+/* Project card image overlay for dark mode */
+.project-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--img-overlay);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Tech tag */
+.tech-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  background: var(--bg-tag);
+  color: var(--tag-text);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--tag-border);
+}
+
+/* Stat card */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Primary button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--btn-primary-border);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+/* Secondary/outline button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--btn-secondary-border);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+
+/* Input / form controls */
+.input-field {
+  background: var(--bg-input);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 8px 12px;
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+
+/* Modal card */
+.modal-card {
+  background: var(--modal-card-bg);
+  border: 1px solid var(--modal-card-border);
+  border-radius: 12px;
+}
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.3s ease forwards;
+  opacity: 1;
+}
+
+.fade-in-up-1 {
+  animation-delay: 0.05s;
+}
+.fade-in-up-2 {
+  animation-delay: 0.1s;
+}
+.fade-in-up-3 {
+  animation-delay: 0.15s;
+}
+.fade-in-up-4 {
+  animation-delay: 0.2s;
+}
+.fade-in-up-5 {
+  animation-delay: 0.25s;
+}
+.fade-in-up-6 {
+  animation-delay: 0.3s;
+}
+
+/* Sidebar progress bar */
+.progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background: var(--progress-track);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* Scrollable content area */
+.content-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.content-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.content-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-card);
+  border-radius: 9999px;
+}
+
+/* Availability badge */
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #16a34a;
+}
+
+[data-theme="dark"] .availability-badge {
+  background: #052e16;
+  border-color: #166534;
+  color: #4ade80;
+}
+
+.availability-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #22c55e;
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Skill tag */
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  background: var(--bg-tag);
+  color: var(--text-body);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-divider);
+}
+
+/* Timeline dot */
+.timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+/* Social icon button */
+.social-icon-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.social-icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ── Theme Toggle Switch ── */
+.theme-toggle {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.theme-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.theme-toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #e5e5e5;
+  border: 1px solid #d4d4d4;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+[data-theme="dark"] .theme-toggle-track {
+  background: #262626;
+  border-color: #333333;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+  z-index: 2;
+}
+
+[data-theme="dark"] .theme-toggle-thumb {
+  transform: translateX(24px);
+  background: #404040;
+}
+
+.theme-toggle-icon-sun {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f59e0b;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    opacity 0.25s ease,
+    color 0.25s ease;
+}
+
+[data-theme="dark"] .theme-toggle-icon-sun {
+  color: #a3a3a3;
+}
+
+.theme-toggle-icon-moon {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a3a3a3;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    opacity 0.25s ease,
+    color 0.25s ease;
+}
+
+[data-theme="dark"] .theme-toggle-icon-moon {
+  color: #60a5fa;
+}
+
+/* ── Sidebar base ── */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-divider);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  overflow: hidden;
+}
+
+/* ── App Layout ── */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  background: var(--bg-app);
+  overflow: hidden;
+}
+
+.sidebar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  height: 100vh;
+}
+
+.main-content {
+  margin-left: 260px;
+  flex: 1;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile header - hidden on desktop */
+.mobile-header {
+  display: none;
+}
+
+/* Sidebar overlay - hidden on desktop */
+.sidebar-overlay {
+  display: none;
+}
+
+/* ── Tablet: 768px – 1024px ── */
+@media (max-width: 1024px) {
+  /* Show mobile header */
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-divider);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    height: 56px;
+  }
+
+  .mobile-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-menu-btn:hover {
+    background: var(--bg-hover);
+  }
+
+  /* Sidebar becomes drawer */
+  .sidebar-wrapper {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 50;
+  }
+
+  .sidebar-wrapper.open {
+    transform: translateX(0);
+  }
+
+  /* Overlay */
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 45;
+  }
+
+  /* Main content - no sidebar margin, add top padding for header */
+  .main-content {
+    margin-left: 0;
+    padding-top: 56px;
+  }
+
+  /* Home page stats: 2 cols on tablet */
+  .home-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Home featured + activity: stack */
+  .home-main-grid {
+    grid-template-columns: 1fr !important;
+    flex: unset !important;
+    min-height: unset !important;
+  }
+
+  /* Projects grid: 2 cols on tablet */
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    overflow: visible !important;
+    flex: unset !important;
+    min-height: unset !important;
+  }
+
+  /* Project cards: no clipping */
+  .projects-grid .project-card {
+    overflow: visible !important;
+    min-height: unset !important;
+  }
+
+  /* Skill map: reduce chart height */
+  .skills-treemap-chart {
+    height: 400px !important;
+  }
+
+  /* About split: stack */
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    flex: unset !important;
+    min-height: unset !important;
+    overflow: visible !important;
+  }
+
+  /* Contact grid: stack */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    flex: unset !important;
+    min-height: unset !important;
+    overflow: visible !important;
+  }
+
+  /* Experience education row: stack */
+  .exp-edu-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Resume education row: stack */
+  .resume-edu-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* About quick nav: stack */
+  .about-nav-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Allow scroll on tablet/mobile */
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .app-layout {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .main-content {
+    height: auto;
+    min-height: calc(100vh - 56px);
+    overflow: visible;
+  }
+
+  /* Content pages: allow scroll, reduce padding */
+  .page-content {
+    height: auto !important;
+    min-height: calc(100vh - 56px);
+    overflow: visible !important;
+    padding: 24px 20px !important;
+    flex: unset !important;
+  }
+
+  /* All direct children of page-content should not clip */
+  .page-content > * {
+    overflow: visible !important;
+    min-height: unset !important;
+  }
+
+  /* Modal: reduce padding */
+  .modal-container {
+    padding: 20px !important;
+  }
+}
+
+/* ── Mobile: < 768px ── */
+@media (max-width: 767px) {
+  /* Projects grid: 1 col on mobile */
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    overflow: visible !important;
+    flex: unset !important;
+    min-height: unset !important;
+  }
+
+  /* Skill map: smaller on mobile */
+  .skills-treemap-chart {
+    height: 300px !important;
+  }
+
+  /* Home stats: 2 cols still but tighter */
+  .home-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* Tighter padding */
+  .page-content {
+    padding: 20px 16px !important;
+  }
+
+  /* Skill group rows: stack label above tags */
+  .skill-group-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .skill-group-row .skill-group-divider {
+    display: none !important;
+  }
+
+  .skill-group-row .skill-group-label {
+    min-width: unset !important;
+  }
+
+  /* Modal: full screen on mobile */
+  .modal-container {
+    padding: 0 !important;
+  }
+
+  .modal-card {
+    max-width: 100% !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+    height: 100vh;
+  }
+
+  /* Header - availability badge hidden on mobile */
+  .availability-badge-desktop {
+    display: none !important;
+  }
+
+  /* Experience card: stack period below */
+  .exp-header-row {
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+}
